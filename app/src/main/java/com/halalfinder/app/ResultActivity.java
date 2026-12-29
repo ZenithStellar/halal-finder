@@ -30,8 +30,21 @@ public class ResultActivity extends AppCompatActivity {
         Button btnAgain = findViewById(R.id.btnScanAgain);
         btnAgain.setOnClickListener(v -> finish());
 
+        findViewById(R.id.btnAddProduct).setOnClickListener(v -> openUrl(
+                "https://world.openfoodfacts.org/cgi/product.pl?type=edit&code=" + code));
+        findViewById(R.id.btnJakim).setOnClickListener(v ->
+                openUrl("https://www.halal.gov.my/"));
+
         showLoading();
         HalalApi.check(code, result -> runOnUiThread(() -> render(result)));
+    }
+
+    private void openUrl(String url) {
+        try {
+            startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,
+                    android.net.Uri.parse(url)));
+        } catch (Exception ignored) {
+        }
     }
 
     private void showLoading() {
@@ -95,6 +108,19 @@ public class ResultActivity extends AppCompatActivity {
         ivIcon.setImageResource(iconRes);
         // repaint the summary + certified line in the status colour family
         tvSummary.setTextColor(getColor(R.color.text_secondary));
+
+        // Not-found / no-verdict actions
+        android.view.View boxActions = findViewById(R.id.boxActions);
+        android.widget.TextView tvMyNote = findViewById(R.id.tvMyNote);
+        if (!r.found) {
+            boxActions.setVisibility(View.VISIBLE);
+            boolean isMy = code.startsWith("955");
+            tvMyNote.setVisibility(isMy ? View.VISIBLE : View.GONE);
+            if (isMy) tvMyNote.setText(R.string.my_note);
+        } else {
+            boxActions.setVisibility(View.GONE);
+            tvMyNote.setVisibility(View.GONE);
+        }
 
         if (r.found && r.certified) {
             tvCertified.setVisibility(View.VISIBLE);
