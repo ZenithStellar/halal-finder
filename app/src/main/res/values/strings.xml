@@ -24,6 +24,10 @@
     <string name="disclaimer_title">How to read this</string>
     <string name="disclaimer">This result is an ingredient-based screening from the Open Food Facts database, not an official certification. Formulations change between countries and batches, so always verify the packaging or the certifier for products that matter.</string>
     <string name="action_scan_again">Scan again</string>
+    <string name="action_check_updates">Check for updates</string>
+    <string name="section_system">SYSTEM</string>
+    <string name="checking_updates">Checking for updates…</string>
+    <string name="up_to_date">You are on the latest version (%1$s)</string>
     <string name="error_network">Could not reach the database. Check your connection and try again.</string>
     <string name="brand_label">Brand</string>
     <string name="qty_label">Quantity</string>
