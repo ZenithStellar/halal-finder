@@ -1,1 +1,1 @@
-{"versionCode": 3, "versionName": "1.2.0", "notes": "Wider coverage for not-found products: two extra database sources, local ingredient screening, and a one-tap button to add missing products to the community database. Malaysian barcodes (955) get a JAKIM directory shortcut."}
+{"versionCode": 4, "versionName": "1.3.0", "notes": "Added a Check for updates button: updates are now downloaded directly inside the app and handed to the installer, no browser needed."}
