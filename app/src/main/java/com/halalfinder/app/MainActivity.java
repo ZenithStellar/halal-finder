@@ -51,7 +51,24 @@ public class MainActivity extends AppCompatActivity {
             openResult(e.code);
         });
 
-        Updater.check(this);
+        Button btnUpdate = findViewById(R.id.btnUpdate);
+        btnUpdate.setOnClickListener(v -> checkForUpdates());
+
+        Updater.silentCheck(this);
+    }
+
+    private void checkForUpdates() {
+        Toast.makeText(this, R.string.checking_updates, Toast.LENGTH_SHORT).show();
+        Updater.checkInfo(this, (remoteCode, remoteName, notes, error) -> runOnUiThread(() -> {
+            if (error || remoteCode <= 0) {
+                Toast.makeText(this, R.string.error_network, Toast.LENGTH_LONG).show();
+            } else if (remoteCode > Updater.installedCode(this)) {
+                Updater.showUpdateDialog(this, remoteCode, remoteName, notes);
+            } else {
+                Toast.makeText(this, getString(R.string.up_to_date, "v" + Updater.installedName(this)),
+                        Toast.LENGTH_LONG).show();
+            }
+        }));
     }
 
     private void launchScanner() {
