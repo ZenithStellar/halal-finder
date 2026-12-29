@@ -14,6 +14,9 @@
     <string name="loading">Checking database…</string>
     <string name="not_found">Barcode not found in the database.</string>
     <string name="not_found_hint">This product has no record yet. Check the packaging for a halal mark instead.</string>
+    <string name="action_add_product">Add product to database</string>
+    <string name="action_jakim">Open JAKIM Halal directory</string>
+    <string name="my_note">Malaysian product (barcode prefix 955). Community coverage here is thin — verify certified products in the JAKIM Halal Malaysia directory.</string>
     <string name="scan_prompt">Align the barcode inside the frame</string>
     <string name="invalid_barcode">Enter a valid barcode (8-14 digits)</string>
     <string name="certified">Certified halal label on record</string>
