@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- White professional theme: off-white canvas, white cards with strokes, no shadows -->
+    <!-- Light scanner-HUD theme: off-white canvas, ink surfaces, sharp corners, one green accent -->
     <color name="bg">#F7F7F4</color>
     <color name="surface">#FFFFFF</color>
     <color name="stroke">#E7E5E0</color>
@@ -12,6 +12,11 @@
     <color name="primary">#16150F</color>
     <color name="on_primary">#FFFFFF</color>
     <color name="accent_green">#157A46</color>
+
+    <!-- Dark hero panel (viewfinder) -->
+    <color name="hero_text">#E9E8E3</color>
+    <color name="hero_muted">#9C9A93</color>
+    <color name="hero_accent">#7BC89A</color>
 
     <!-- Status treatments -->
     <color name="halal_bg">#EAF4EE</color>
