@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Halal Finder</string>
+    <string name="home_title">Check a product</string>
+    <string name="home_subtitle">Scan a barcode or enter it manually to see the halal status.</string>
+    <string name="scan_button">Scan barcode</string>
+    <string name="manual_hint">Enter barcode digits</string>
+    <string name="check_button">Check</string>
+    <string name="section_recent">RECENT CHECKS</string>
+    <string name="section_result">PRODUCT</string>
+    <string name="section_reasons">FINDINGS</string>
+    <string name="section_ingredients">INGREDIENTS</string>
+    <string name="empty_history">No checks yet. Scan a product to start.</string>
+    <string name="loading">Checking database…</string>
+    <string name="not_found">Barcode not found in the database.</string>
+    <string name="not_found_hint">This product has no record yet. Check the packaging for a halal mark instead.</string>
+    <string name="scan_prompt">Align the barcode inside the frame</string>
+    <string name="invalid_barcode">Enter a valid barcode (8-14 digits)</string>
+    <string name="certified">Certified halal label on record</string>
+    <string name="not_certified">No halal certification on record</string>
+    <string name="disclaimer_title">How to read this</string>
+    <string name="disclaimer">This result is an ingredient-based screening from the Open Food Facts database, not an official certification. Formulations change between countries and batches, so always verify the packaging or the certifier for products that matter.</string>
+    <string name="action_scan_again">Scan again</string>
+    <string name="error_network">Could not reach the database. Check your connection and try again.</string>
+    <string name="brand_label">Brand</string>
+    <string name="qty_label">Quantity</string>
+    <string name="barcode_label">Barcode</string>
+</resources>
