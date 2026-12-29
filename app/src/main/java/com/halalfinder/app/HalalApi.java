@@ -35,6 +35,8 @@ public class HalalApi {
 
     private static final String HOF_URL = "https://halalopenfoodfacts.org/proxy/v2/product/%s.json";
     private static final String OFF_URL = "https://world.openfoodfacts.org/api/v2/product/%s.json?fields=product_name,brands,quantity,ingredients_text,labels_tags,ingredients_analysis_tags";
+    private static final String OPF_URL = "https://world.openproductsfacts.org/api/v2/product/%s.json?fields=product_name,brands,quantity,ingredients_text";
+    private static final String OBF_URL = "https://world.openbeautyfacts.org/api/v2/product/%s.json?fields=product_name,brands,quantity,ingredients_text";
 
     private static final OkHttpClient CLIENT = new OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
@@ -51,6 +53,11 @@ public class HalalApi {
     public static Result checkBlocking(String code) {
         Result r = fromHof(code);
         if (!r.found) r = fromOff(code);
+        if (!r.found) r = fromGeneric(code, OPF_URL); // Open Products Facts
+        if (!r.found) r = fromGeneric(code, OBF_URL); // Open Beauty Facts
+        if (r.found && !"haram".equals(r.status) && !"halal".equals(r.status)) {
+            screenIngredients(r);
+        }
         r.code = code;
         return r;
     }
@@ -146,6 +153,67 @@ public class HalalApi {
             if (t != null && t.toLowerCase().contains(word)) return true;
         }
         return false;
+    }
+
+    /** Generic Open Facts source (Open Products Facts / Open Beauty Facts). */
+    private static Result fromGeneric(String code, String url) {
+        Result r = new Result();
+        try {
+            String body = get(String.format(url, code));
+            if (body == null) return r;
+            JSONObject root = new JSONObject(body);
+            if (root.optInt("status", 0) != 1) return r;
+            JSONObject p = root.optJSONObject("product");
+            if (p == null) return r;
+            r.found = true;
+            fillBasics(r, p);
+            r.status = "unknown";
+        } catch (Exception ignored) {
+        }
+        return r;
+    }
+
+    /** Keyword screening on the ingredient list when the database has no halal verdict. */
+    private static void screenIngredients(Result r) {
+        String ing = r.ingredients == null ? "" : r.ingredients.toLowerCase();
+        if (ing.trim().isEmpty()) return;
+
+        String[] haramWords = {"pork", "pig", "lard", "bacon", "boar", "swine", "ham",
+                "alcohol", "ethanol", "wine", "beer", "rum", "whisky", "brandy",
+                "liqueur", "cider", "sake", "arak"};
+        String[] doubtfulWords = {"gelatine", "gelatin", "carmine", "cochineal", "e120",
+                "e471", "e472", "e441", "e542", "rennet", "tallow", "suet",
+                "l-cysteine", "e920", "enzyme", "glycerol stearate", "vanilla extract",
+                "mono- and diglycerides", "shortening"};
+
+        for (String w : haramWords) {
+            if (matches(ing, w)) {
+                r.status = "haram";
+                r.findings.add(0, "Ingredient list mentions \"" + w + "\" — flagged by local screening");
+                return;
+            }
+        }
+        boolean flagged = false;
+        for (String w : doubtfulWords) {
+            if (matches(ing, w)) {
+                if (!"doubtful".equals(r.status)) {
+                    r.status = "doubtful";
+                    flagged = true;
+                }
+                String f = "Ingredient list mentions \"" + w + "\" — origin needs verification";
+                if (!r.findings.contains(f)) r.findings.add(f);
+                break;
+            }
+        }
+        if (flagged) {
+            r.findings.add(0, "Screened locally: no pork or alcohol terms, but an ingredient of uncertain origin was found");
+        }
+    }
+
+    private static boolean matches(String text, String word) {
+        // word-boundary match; plural tolerated
+        return java.util.regex.Pattern.compile("\\b" + java.util.regex.Pattern.quote(word) + "(s|es)?\\b")
+                .matcher(text).find();
     }
 
     /** Map a HOF reason type to a fixed English finding line. Returns null when nothing to say. */
