@@ -1,1 +1,1 @@
-{"versionCode": 2, "versionName": "1.1.0", "notes": "Redesigned home screen with a scanner-style interface: dark viewfinder panel, sharper corners and monospace barcode typography."}
+{"versionCode": 3, "versionName": "1.2.0", "notes": "Wider coverage for not-found products: two extra database sources, local ingredient screening, and a one-tap button to add missing products to the community database. Malaysian barcodes (955) get a JAKIM directory shortcut."}
