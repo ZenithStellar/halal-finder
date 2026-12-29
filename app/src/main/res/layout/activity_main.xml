@@ -191,6 +191,31 @@
             android:textColor="@color/text_tertiary"
             android:textSize="14sp" />
 
+        <!-- System -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.18"
+            android:text="@string/section_system"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:textColor="@color/text_tertiary" />
+
+        <Button
+            android:id="@+id/btnUpdate"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_input"
+            android:stateListAnimator="@null"
+            android:text="@string/action_check_updates"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
