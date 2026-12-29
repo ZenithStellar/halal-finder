@@ -34,9 +34,11 @@
         android:id="@+id/tvBarcode"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textSize="12sp"
-        android:textColor="@color/text_tertiary"
         android:layout_marginTop="4dp"
-        android:layout_marginStart="34dp" />
+        android:layout_marginStart="34dp"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.10"
+        android:textSize="12sp"
+        android:textColor="@color/text_tertiary" />
 
 </LinearLayout>
